@@ -45,7 +45,7 @@ Remember {name}`inv_mul_cancel`, the result that `g⁻¹ * g = 1`.
 -/
 
 lemma mul_left_cancel (h : z * x = z * y) : x = y := by
-  calc x = sorry := by sorry
+  calc x = z⁻¹ * (z * y) := by sorry
     _ = y := by sorry
   done
 
