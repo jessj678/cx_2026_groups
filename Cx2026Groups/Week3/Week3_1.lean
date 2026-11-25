@@ -72,10 +72,11 @@ the target.
 example : subgroupIntersection H K ≤ H := by
   intro x hx
   change x ∈ H ∧ x ∈ K at hx
-  sorry
+  exact hx.1
 
 example : subgroupIntersection H K ≤ K := by
-  sorry
+  intro x hx
+  exact hx.2
 
 /-!
 ## Exercise 1.2
@@ -89,8 +90,8 @@ that the intersection is the largest subgroup contained in both `H` and `K`.
 example (L : Subgroup G) (hLH : L ≤ H) (hLK : L ≤ K) : L ≤ subgroupIntersection H K := by
   intro x hx
   change x ∈ H ∧ x ∈ K
+  change ∀ g, (g∈L) → (g ∈ H) at hLH
   sorry
-
 /-!
 ## The example modulo 12
 
