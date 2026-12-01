@@ -196,10 +196,19 @@ example : ℕ ≃ ℤ where
       grind
     · simp [h]
       dsimp [IntToNat]
-      sorry
+      grind
   right_inv := by
     dsimp [RightInverse, LeftInverse]
-    sorry
+    show ∀ (m : ℤ), NatToInt (IntToNat m) = m
+    intro m
+    dsimp [IntToNat]
+    by_cases h: m≥ 0
+    · simp[h]
+      dsimp [NatToInt]
+      grind
+    · simp[h]
+      dsimp[NatToInt]
+      grind
 
 end NZ
 
