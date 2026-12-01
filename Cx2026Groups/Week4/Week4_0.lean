@@ -102,7 +102,8 @@ example : X ≃ Y where
     rfl
   left_inv := by
     dsimp only [LeftInverse]
-    sorry
+    intro x
+    rfl
 
 end ZZ
 
@@ -156,9 +157,9 @@ the natural numbers from 0 to 9.
 -/
 
 def IntToNat (m : ℤ) : ℕ :=
-  if m ≥ 0 then (2 * m).toNat else sorry
+  if m ≥ 0 then (2 * m).toNat else (-2*(m)-1).toNat
 
--- #eval (List.range 10).map (IntToNat ∘ NatToInt)
+#eval (List.range 10).map (IntToNat ∘ NatToInt)
 
 
 /-!
